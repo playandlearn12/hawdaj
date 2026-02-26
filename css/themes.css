@@ -1,0 +1,191 @@
+/* ============================================
+   HAWDAJ GAME — Theme System
+   ============================================ */
+
+/* ── Ramadan Theme (Default) ── */
+body.ramadan {
+  --bg-primary: #0D0B2E;
+  --bg-secondary: #1A1547;
+  --bg-card: linear-gradient(145deg, rgba(40, 30, 80, 0.9), rgba(20, 15, 50, 0.95));
+  --bg-screen: radial-gradient(ellipse at 50% 0%, #1a1054 0%, #0D0B2E 60%, #070520 100%);
+
+  --text-primary: #F5E6C8;
+  --text-secondary: rgba(245, 230, 200, 0.6);
+  --text-heading: #FFD700;
+
+  --accent-primary: #FFD700;
+  --accent-secondary: #FFA500;
+  --accent-tertiary: #C9A033;
+
+  --card-bg: linear-gradient(145deg, rgba(50, 35, 90, 0.85), rgba(25, 18, 55, 0.92));
+  --card-border: rgba(255, 215, 0, 0.25);
+
+  --border-color: rgba(255, 215, 0, 0.2);
+  --border-accent: rgba(255, 215, 0, 0.4);
+
+  --input-bg: rgba(255, 255, 255, 0.08);
+  --input-border: rgba(255, 215, 0, 0.3);
+
+  --correct-color: #2ecc71;
+  --wrong-color: #e74c3c;
+  --warning-color: #f39c12;
+
+  --overlay-bg: rgba(10, 8, 40, 0.85);
+
+  --saudi-green: #006C35;
+}
+
+body.ramadan .global-overlay {
+  background: linear-gradient(180deg,
+      rgba(13, 11, 46, 0.6) 0%,
+      rgba(13, 11, 46, 0.3) 30%,
+      rgba(13, 11, 46, 0.5) 70%,
+      rgba(13, 11, 46, 0.85) 100%);
+}
+
+/* Ramadan decorative elements */
+body.ramadan .ramadan-decor {
+  display: block;
+}
+
+body.ramadan .normal-decor {
+  display: none;
+}
+
+/* Ramadan Store Card Polish */
+body.ramadan .store-card {
+  background: linear-gradient(145deg, rgba(80, 50, 150, 0.4), rgba(40, 20, 90, 0.6));
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5), inset 0 0 10px rgba(255, 215, 0, 0.1);
+}
+
+body.ramadan .store-card-title {
+  color: #FFF2B2;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+body.ramadan .store-card-desc {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+body.ramadan .store-card-price {
+  color: #FFD700;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+/* ── Normal Theme ── */
+body.normal {
+  --bg-primary: #F5E6C8;
+  --bg-secondary: #EAD5A8;
+  --bg-card: linear-gradient(145deg, rgba(255, 248, 230, 0.95), rgba(245, 230, 200, 0.9));
+  --bg-screen: linear-gradient(180deg, #87CEEB 0%, #B8DFF0 30%, #F5DEB3 70%, #EDC989 100%);
+
+  --text-primary: #3D2B1F;
+  --text-secondary: rgba(61, 43, 31, 0.6);
+  --text-heading: #006C35;
+
+  --accent-primary: #006C35;
+  --accent-secondary: #008C45;
+  --accent-tertiary: #C9A033;
+
+  --card-bg: linear-gradient(145deg, rgba(255, 252, 240, 0.95), rgba(245, 235, 210, 0.9));
+  --card-border: rgba(0, 108, 53, 0.3);
+
+  --border-color: rgba(0, 108, 53, 0.2);
+  --border-accent: rgba(0, 108, 53, 0.4);
+
+  --input-bg: rgba(255, 255, 255, 0.8);
+  --input-border: rgba(0, 108, 53, 0.3);
+
+  --correct-color: #27ae60;
+  --wrong-color: #c0392b;
+  --warning-color: #e67e22;
+
+  --overlay-bg: rgba(245, 230, 200, 0.85);
+
+  --saudi-green: #006C35;
+}
+
+body.normal .global-overlay {
+  background: linear-gradient(180deg,
+      rgba(135, 206, 235, 0.3) 0%,
+      transparent 30%,
+      transparent 60%,
+      rgba(245, 230, 200, 0.7) 100%);
+}
+
+body.normal .ramadan-decor {
+  display: none;
+}
+
+body.normal .normal-decor {
+  display: block;
+}
+
+/* Normal theme button overrides */
+body.normal .btn-primary {
+  background: linear-gradient(180deg, #008C45, #006C35);
+  color: white;
+  box-shadow: 0 5px 0 #004D25, 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+body.normal .btn-glass {
+  background: rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 108, 53, 0.2);
+  color: #3D2B1F;
+}
+
+body.normal .back-btn {
+  background: rgba(0, 0, 0, 0.1);
+  color: #3D2B1F;
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+body.normal .score-display {
+  background: rgba(0, 108, 53, 0.15);
+  color: #006C35;
+}
+
+body.normal .score-display .coin-icon {
+  background: linear-gradient(135deg, #006C35, #008C45);
+  color: white;
+}
+
+body.normal .tab.active {
+  background: #006C35;
+  color: white;
+}
+
+body.normal .timer-ring .ring-fg {
+  stroke: #006C35;
+}
+
+body.normal .progress-bar-fill {
+  background: linear-gradient(90deg, #006C35, #008C45);
+}
+
+body.normal .toast.success {
+  background: linear-gradient(135deg, #006C35, #008C45);
+}
+
+body.normal .badge {
+  --badge-bg: rgba(0, 108, 53, 0.15);
+  --badge-color: #006C35;
+}
+
+/* ── Theme Transition ── */
+body {
+  transition: background-color 0.8s ease;
+}
+
+body * {
+  transition: color 0.4s ease, background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Don't transition transforms/sizes - too jarring */
+body .screen,
+body .character img,
+body .game-card {
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}

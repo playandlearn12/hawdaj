@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="screen-orientation" content="landscape">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>هودج — ألعاب تعليمية</title>
+    <meta name="description" content="هودج — ألعاب تعليمية ممتعة للأطفال عن تاريخ وثقافة المملكة العربية السعودية">
+
+    <link rel="stylesheet" href="css/main.css?v=3">
+    <link rel="stylesheet" href="css/themes.css?v=3">
+    <link rel="stylesheet" href="css/screens.css?v=3">
+    <link rel="stylesheet" href="css/games.css?v=3">
+    <link rel="stylesheet" href="css/admin.css?v=3">
+</head>
+
+<body class="ramadan">
+
+    <!-- Portrait Warning Overlay -->
+    <div id="portrait-warning">
+        <div class="rotate-icon">📱</div>
+        <div class="rotate-text">من فضلك أدر جهازك<br>لوضع أفقي 🌙</div>
+        <div class="rotate-sub">اللعبة مصممة للعرض الأفقي</div>
+    </div>
+
+    <div id="app">
+        <!-- ═══════════════════════════════════════
+       GLOBAL BACKGROUND & PARTICLES
+       ═══════════════════════════════════════ -->
+        <div class="global-bg-container">
+            <img class="global-bg" src="assets/bg/final_bg.png" alt="">
+            <div class="global-overlay"></div>
+        </div>
+        <canvas id="particle-canvas"></canvas>
+
+        <!-- ═══════════════════════════════════════
+       SPLASH SCREEN
+       ═══════════════════════════════════════ -->
+        <section id="splash-screen" class="screen active">
+            <!-- Ramadan Decorations -->
+            <div class="splash-lanterns ramadan-decor">
+                <img class="splash-lantern" src="assets/ui/fanous.png" alt="">
+                <img class="splash-lantern" src="assets/ui/fanous.png" alt="">
+                <img class="splash-lantern" src="assets/ui/fanous.png" alt="">
+                <img class="splash-lantern" src="assets/ui/fanous.png" alt="">
+            </div>
+            <div class="splash-stars ramadan-decor" id="splash-stars"></div>
+
+            <div class="splash-characters-container">
+                <img class="splash-character azzam" src="assets/char/azzam.jpeg" id="splash-azzam">
+                <img class="splash-character jadel" src="assets/char/El jadel.jpeg" id="splash-jadel">
+            </div>
+
+            <img class="splash-logo" src="assets/ui/logo.png" alt="هودج">
+            <h1 class="splash-title">هودج الجادل</h1>
+            <p class="splash-subtitle">العب وتعلم عن تاريخ وثقافة السعودية</p>
+            <button class="splash-play-btn" id="splash-play-btn" aria-label="ابدأ">▶</button>
+        </section>
+
+        <!-- ═══════════════════════════════════════
+       MAIN MENU
+       ═══════════════════════════════════════ -->
+        <section id="main-menu" class="screen">
+            <div class="menu-content">
+                <!-- Header -->
+                <div class="menu-header">
+                    <img class="menu-logo" src="assets/ui/logo.png" alt="هودج">
+                    <div style="display:flex; flex-direction:column; align-items:flex-start; gap:4px;">
+                        <div class="score-display" id="menu-total-score">
+                            <div class="coin-icon"><img
+                                    src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Travel%20and%20places/Star.png"
+                                    class="ui-anim-icon"></div>
+                            <span id="total-score-val">0</span>
+                        </div>
+                        <span class="player-name-display" id="player-name-display"></span>
+                    </div>
+                </div>
+
+                <!-- Title -->
+                <div class="menu-title-area">
+                    <h1 class="menu-title">هودج الجادل</h1>
+                    <p class="menu-subtitle ramadan-decor"><img
+                            src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Travel%20and%20places/Crescent%20Moon.png"
+                            class="ui-anim-icon">
+                        رمضان كريم <img
+                            src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Travel%20and%20places/Crescent%20Moon.png"
+                            class="ui-anim-icon"></p>
+                    <p class="menu-subtitle normal-decor">العب وتعلم!</p>
+                </div>
+
+                <!-- Characters -->
+                <div class="menu-characters">
+                    <img class="menu-character azzam" src="assets/char/azzam.jpeg" alt="عزّام" id="menu-azzam">
+                    <img class="menu-character jadel" src="assets/char/El jadel.jpeg" alt="الجادل" id="menu-jadel">
+                </div>
+
+                <!-- Game Cards -->
+                <div class="menu-games">
+                    <div class="menu-game-card" data-game="quiz" id="card-quiz">
+                        <img class="card-icon" src="assets/ui/icons/quiz icon.png" alt="">
+                        <span class="card-label">أسئلة وتحديات</span>
+                    </div>
+                    <div class="menu-game-card" data-game="puzzle" id="card-puzzle">
+                        <img class="card-icon" src="assets/ui/icons/puzzle icon.png" alt="">
+                        <span class="card-label">بازل المعالم</span>
+                    </div>
+                    <div class="menu-game-card" data-game="map" id="card-map">
+                        <img class="card-icon" src="assets/ui/icons/saudia map.png" alt="">
+                        <span class="card-label">خريطة السعودية</span>
+                    </div>
+                </div>
+
+                <!-- Bottom Buttons -->
+                <div class="menu-bottom-btns" style="display:flex; justify-content:center; gap:12px; margin-top:24px;">
+                    <button class="menu-bottom-btn" id="btn-leaderboard"><img
+                            src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Activities/Trophy.png"
+                            class="ui-anim-icon">
+                        المتصدرين</button>
+                    <button class="menu-bottom-btn" id="btn-store"><img
+                            src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Shopping%20Cart.png"
+                            class="ui-anim-icon">
+                        المتجر</button>
+                    <button class="menu-bottom-btn" id="btn-daily"><img
+                            src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Tear-Off%20Calendar.png"
+                            class="ui-anim-icon">
+                        المهام</button>
+                </div>
+
+                <!-- Active Competitions Banner -->
+                <div id="home-competitions-banner" style="margin-top: 24px; width: 100%; display: none;">
+                    <div
+                        style="background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 140, 0, 0.2)); border: 1px solid rgba(255, 215, 0, 0.5); border-radius: 16px; padding: 16px; box-shadow: 0 4px 15px rgba(255, 215, 0, 0.1); position: relative; overflow: hidden; animation: float 6s ease-in-out infinite;">
+                        <div
+                            style="position: absolute; top: -10px; right: -10px; font-size: 3rem; opacity: 0.1; transform: rotate(15deg);">
+                            <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Activities/Trophy.png"
+                                style="width:1em; height:1em;">
+                        </div>
+                        <h3
+                            style="color: var(--accent-primary); font-weight: 900; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; font-size: 1.1rem;">
+                            <span style="font-size: 1.5rem; animation: pulse 2s infinite;"><img
+                                    src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Travel%20and%20places/Fire.png"
+                                    class="ui-anim-icon"></span> مسابقات نشطة!
+                        </h3>
+                        <div id="home-competitions-list" style="display: flex; flex-direction: column; gap: 8px;">
+                            <!-- Filled dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin Gear -->
+                <button class="admin-gear" id="btn-admin" aria-label="المشرف"><img
+                        src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Gear.png"
+                        class="ui-anim-icon"></button>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════
+       QUIZ CATEGORY SELECTION
+       ═══════════════════════════════════════ -->
+        <section id="quiz-category" class="screen">
+            <button class="back-btn" data-back="main-menu">→</button>
+
+            <h2 class="quiz-cat-title">اختر نوع الأسئلة</h2>
+
+            <div class="quiz-categories" id="quiz-cat-list">
+                <div class="quiz-cat-card" data-cat="general" style="animation-delay:0.1s">
+                    <div class="quiz-cat-icon"><img
+                            src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Travel%20and%20places/Castle.png"
+                            class="ui-anim-icon" style="width:2em;height:2em;"></div>
+                    <div class="quiz-cat-info">
+                        <h3>أسئلة عامة</h3>
+                        <p>أسئلة ممتعة عن تاريخ وثقافة السعودية</p>
+                    </div>
+                </div>
+                <div class="quiz-cat-card" data-cat="episodes" style="animation-delay:0.2s">
+                    <div class="quiz-cat-icon"><img
+                            src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Clapper%20Board.png"
+                            class="ui-anim-icon" style="width:2em;height:2em;"></div>
+                    <div class="quiz-cat-info">
+                        <h3>حلقات هودج الجادل</h3>
+                        <p>أسئلة عن حلقات المسلسل — ٢٠ حلقة</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Episodes Sub-screen -->
+            <div id="episodes-list" class="hidden" style="width:100%; max-width:500px; padding:0 16px;">
+                <button class="btn btn-glass mb-lg" id="back-to-cats" style="align-self:flex-start;">← العودة
+                    للأقسام</button>
+
+                <!-- Chapter 1 -->
+                <div class="chapter-section">
+                    <h3 class="chapter-title"><img
+                            src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Open%20Book.png"
+                            class="ui-anim-icon"> الفصل الأول: التأسيس</h3>
+                    <div class="episodes-grid" id="ch1-episodes"></div>
+                </div>
+                <!-- Chapter 2 -->
+                <div class="chapter-section">
+                    <h3 class="chapter-title"><img
+                            src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Travel%20and%20places/Classical%20Building.png"
+                            class="ui-anim-icon"> الفصل الثاني: المعالم التاريخية</h3>
+                    <div class="episodes-grid" id="ch2-episodes"></div>
+                </div>
+                <!-- Chapter 3 -->
+                <div class="chapter-section">
+                    <h3 class="chapter-title"><img
+                            src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Food%20and%20drink/Hot%20Beverage.png"
+                            class="ui-anim-icon"> الفصل الثالث: تراثنا الحي</h3>
+                    <div class="episodes-grid" id="ch3-episodes"></div>
+                </div>
+                <!-- Chapter 4 -->
+                <div class="chapter-section">
+                    <h3 class="chapter-title"><img
+                            src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Travel%20and%20places/Rocket.png"
+                            class="ui-anim-icon"> الفصل الرابع: مستقبلنا</h3>
+                    <div class="episodes-grid" id="ch4-episodes"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════
+       QUIZ GAME PLAY
+       ═══════════════════════════════════════ -->
+        <section id="quiz-game" class="screen">
+            <button class="back-btn" data-back="quiz-category">→</button>
+
+            <div class="quiz-header">
+                <div class="timer-ring" id="quiz-timer-ring">
+                    <svg viewBox="0 0 54 54">
+                        <circle class="ring-bg" cx="27" cy="27" r="25" />
+                        <circle class="ring-fg" cx="27" cy="27" r="25" id="quiz-timer-circle" />
+                    </svg>
+                    <span class="timer-text" id="quiz-timer-text">15</span>
+                </div>
+                <div class="quiz-progress">
+                    <div class="quiz-progress-text" id="quiz-progress-text">1/10</div>
+                    <div class="progress-bar">
+                        <div class="progress-bar-fill" id="quiz-progress-fill" style="width:10%"></div>
+                    </div>
+                </div>
+                <div class="score-display">
+                    <div class="coin-icon"><img
+                            src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Travel%20and%20places/Star.png"
+                            class="ui-anim-icon"></div>
+                    <span id="quiz-score-val">0</span>
+                </div>
+            </div>
+
+            <!-- Streak -->
+            <div class="quiz-streak hidden" id="quiz-streak">
+                <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Travel%20and%20places/Fire.png"
+                    class="ui-anim-icon"> <span id="streak-count">0</span>x سلسلة!
+            </div>
+
+            <!-- Question -->
+            <div class="quiz-question-area">
+                <div class="quiz-question-card">
+                    <p class="quiz-question-text" id="quiz-question-text">السؤال هنا</p>
+                    <img class="quiz-question-img hidden" id="quiz-question-img" alt="">
+                </div>
+            </div>
+
+            <!-- Options -->
+            <div class="quiz-options" id="quiz-options">
+                <button class="quiz-option" data-idx="0"></button>
+                <button class="quiz-option" data-idx="1"></button>
+                <button class="quiz-option" data-idx="2"></button>
+                <button class="quiz-option" data-idx="3"></button>
+            </div>
+
+            <!-- Lifelines -->
+            <div class="quiz-lifelines">
+                <button class="lifeline-btn" id="lifeline-5050" title="50/50">
+                    ½
+                    <span class="lifeline-count" id="lifeline-5050-count">2</span>
+                </button>
+                <button class="lifeline-btn" id="lifeline-skip" title="تخطي">
+                    ⏭
+                    <span class="lifeline-count" id="lifeline-skip-count">1</span>
+                </button>
+                <button class="lifeline-btn" id="lifeline-hint" title="تلميح">
+                    💡
+                    <span class="lifeline-count" id="lifeline-hint-count">1</span>
+                </button>
+            </div>
+
+            <!-- Characters Reaction -->
+            <div class="game-characters" id="quiz-characters">
+                <img src="assets/char/azzam.jpeg" alt="" id="quiz-char-azzam" class="game-char-img azzam">
+                <img src="assets/char/El jadel.jpeg" alt="" id="quiz-char-jadel" class="game-char-img jadel">
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════
+       QUIZ RESULTS
+       ═══════════════════════════════════════ -->
+        <section id="quiz-results" class="screen">
+            <div class="quiz-results">
+                <div class="stars" id="result-stars">
+                    <span class="star"><img
+                            src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Travel%20and%20places/Star.png"
+                            class="ui-anim-icon"></span>
+                    <span class="star"><img
+                            src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Travel%20and%20places/Star.png"
+                            class="ui-anim-icon"></span>
+                    <span class="star"><img
+                            src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Travel%20and%20places/Star.png"
+                            class="ui-anim-icon"></span>
+                </div>
+                <h2 class="results-title" id="results-title">أحسنت!</h2>
+                <div class="results-score" id="results-score">0</div>
+                <p style="color:var(--text-secondary); font-size:var(--fs-md);">نقطة</p>
+
+                <div class="results-stats">
+                    <div class="result-stat">
+                        <div class="stat-value" id="stat-correct" style="color:var(--correct-color)">0</div>
+                        <div class="stat-label">صحيحة</div>
+                    </div>
+                    <div class="result-stat">
+                        <div class="stat-value" id="stat-wrong" style="color:var(--wrong-color)">0</div>
+                        <div class="stat-label">خاطئة</div>
+                    </div>
+                    <div class="result-stat">
+                        <div class="stat-value" id="stat-streak" style="color:var(--accent-primary)">0</div>
+                        <div class="stat-label">أفضل سلسلة</div>
+                    </div>
+                </div>
+
+                <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:16px;">
+                    <button class="btn btn-primary" id="quiz-retry">🔁 إعادة</button>
+                    <button class="btn btn-glass" id="quiz-home">🏠 القائمة</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════
+       PUZZLE SELECT
+       ═══════════════════════════════════════ -->
+        <section id="puzzle-select" class="screen">
+            <button class="back-btn" data-back="main-menu">→</button>
+
+            <h2 class="puzzle-select-title">بازل معالم السعودية</h2>
+
+            <!-- Difficulty -->
+            <div class="puzzle-difficulty mb-lg">
+                <button class="difficulty-btn active" data-diff="3">سهل</button>
+                <button class="difficulty-btn" data-diff="4">متوسط</button>
+                <button class="difficulty-btn" data-diff="5">صعب</button>
+            </div>
+
+            <div class="puzzle-grid-select" id="puzzle-list"></div>
+        </section>
+
+        <!-- ═══════════════════════════════════════
+       PUZZLE GAME PLAY
+       ═══════════════════════════════════════ -->
+        <section id="puzzle-game" class="screen">
+            <button class="back-btn" data-back="puzzle-select">→</button>
+
+            <div class="puzzle-header">
+                <div class="puzzle-reference" id="puzzle-ref">
+                    <img src="" alt="المرجع" id="puzzle-ref-img">
+                </div>
+                <h3 style="flex:1; text-align:center; color:var(--text-heading); font-weight:800; font-size:var(--fs-lg);"
+                    id="puzzle-name"></h3>
+                <div class="puzzle-info">
+                    <div class="puzzle-stat">
+                        <span class="stat-icon"><img
+                                src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Travel%20and%20places/Stopwatch.png"
+                                class="ui-anim-icon" style="width:1.2em;height:1.2em;"></span>
+                        <span id="puzzle-timer">0:00</span>
+                    </div>
+                    <div class="puzzle-stat">
+                        <span class="stat-icon"><img
+                                src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Hand%20gestures/Backhand%20Index%20Pointing%20Up.png"
+                                class="ui-anim-icon" style="width:1.2em;height:1.2em;"></span>
+                        <span id="puzzle-moves">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="puzzle-board" id="puzzle-board"></div>
+
+            <div style="display:flex; gap:12px; margin-top:16px;">
+                <button class="btn btn-glass" id="puzzle-shuffle">🔀 خلط</button>
+            </div>
+
+            <!-- Puzzle Characters -->
+            <div class="game-characters">
+                <img src="assets/char/azzam.jpeg" class="game-char-img azzam" id="puzzle-char-azzam">
+                <img src="assets/char/El jadel.jpeg" class="game-char-img jadel" id="puzzle-char-jadel">
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════
+       MAP GAME
+       ═══════════════════════════════════════ -->
+        <section id="map-game" class="screen">
+            <button class="back-btn" data-back="main-menu">→</button>
+
+            <h2 class="map-title"><img
+                    src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Travel%20and%20places/Compass.png"
+                    class="ui-anim-icon"> خريطة السعودية</h2>
+
+            <div class="map-container" id="map-container">
+                <!-- SVG Map injected via JS -->
+            </div>
+            <div id="map-tooltip"
+                style="display:none; position:fixed; pointer-events:none; background:rgba(0,0,0,0.8); color:white; padding:4px 10px; border-radius:8px; font-size:var(--fs-sm); font-weight:700; z-index:9999; box-shadow:0 4px 10px rgba(0,0,0,0.3); transform:translate(-50%,-100%); margin-top:-10px;">
+            </div>
+
+            <div class="map-progress">
+                <div class="map-progress-text" id="map-progress-text">0/13 منطقة</div>
+                <div class="progress-bar" style="flex:1;">
+                    <div class="progress-bar-fill" id="map-progress-fill" style="width:0%"></div>
+                </div>
+            </div>
+
+            <!-- Map Characters -->
+            <div class="game-characters">
+                <img src="assets/char/azzam.jpeg" class="game-char-img azzam" id="map-char-azzam">
+                <img src="assets/char/El jadel.jpeg" class="game-char-img jadel" id="map-char-jadel">
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════
+       REGION INFO MODAL
+       ═══════════════════════════════════════ -->
+        <div class="modal-overlay" id="region-modal">
+            <div class="modal region-modal-content">
+                <h3 class="region-name" id="region-name"></h3>
+                <p class="region-capital" id="region-capital"></p>
+                <div class="region-facts" id="region-facts"></div>
+
+                <div id="region-clothing-container"
+                    style="display:none; text-align:center; margin: 12px 0; background:rgba(0,0,0,0.03); padding:12px; border-radius:12px; border:1px solid rgba(0,0,0,0.05);">
+                    <h4 style="color:var(--accent-primary); font-size:var(--fs-sm); margin-bottom:8px;"><img
+                            src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Dress.png"
+                            class="ui-anim-icon">
+                        اللبس
+                        التقليدي</h4>
+                    <img id="region-clothing-display-img" src=""
+                        style="max-width:100%; max-height:150px; border-radius:8px; margin:0 auto 8px; display:none; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+                    <p id="region-clothing-display-text" style="font-size:var(--fs-xs); color:var(--text-secondary);">
+                    </p>
+                </div>
+
+                <h4 style="color:var(--text-heading); font-weight:800; margin-bottom:12px;">اختبر معلوماتك!</h4>
+                <div class="region-questions" id="region-questions"></div>
+                <button class="btn btn-primary w-full" id="close-region" style="margin-top:16px;">✓ تم</button>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════
+       LEADERBOARD
+       ═══════════════════════════════════════ -->
+        <section id="leaderboard" class="screen">
+            <button class="back-btn" data-back="main-menu">→</button>
+
+            <h2 class="lb-title"><img
+                    src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Activities/Trophy.png"
+                    class="ui-anim-icon"> لوحة المتصدرين</h2>
+
+            <div class="lb-player-count-badge">
+                <span>🎮</span> <span id="lb-player-count">0</span> لاعب مسجل
+            </div>
+
+            <!-- Active Competition -->
+            <div id="active-competition" class="hidden">
+                <div class="competition-card">
+                    <div class="comp-prize" id="comp-prize"></div>
+                    <h3 class="comp-title" id="comp-title"></h3>
+                    <p class="comp-desc" id="comp-desc"></p>
+                    <div class="comp-countdown" id="comp-countdown"></div>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs mb-lg" id="lb-tabs">
+                <button class="tab active" data-lb="overall">الإجمالي</button>
+                <button class="tab" data-lb="quiz">الأسئلة</button>
+                <button class="tab" data-lb="puzzle">البازل</button>
+                <button class="tab" data-lb="map">الخريطة</button>
+            </div>
+
+            <!-- Top 3 -->
+            <div class="lb-top3" id="lb-top3"></div>
+
+            <!-- Rest of list -->
+            <div class="lb-list" id="lb-list"></div>
+        </section>
+
+        <!-- ═══════════════════════════════════════
+       STORE SCREEN
+       ═══════════════════════════════════════ -->
+        <section id="store-screen" class="screen">
+            <button class="back-btn" data-back="main-menu">→</button>
+            <div class="quiz-header" style="margin-bottom: 24px;">
+                <h2 class="lb-title" style="margin:0; text-align:right;"><img
+                        src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Shopping%20Cart.png"
+                        class="ui-anim-icon"> المتجر
+                </h2>
+                <div class="score-display">
+                    <div class="coin-icon"><img
+                            src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Travel%20and%20places/Star.png"
+                            class="ui-anim-icon"></div>
+                    <span id="store-score-val">0</span>
+                </div>
+            </div>
+
+            <p style="text-align:center; color:var(--text-secondary); margin-bottom: 24px;">استخدم نقاطك للحصول على
+                مساعدات وجوائز رائعة!</p>
+
+            <div id="store-items-grid"
+                style="display:grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 16px;">
+                <!-- Filled dynamically by JS -->
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════
+       ADMIN LOGIN
+       ═══════════════════════════════════════ -->
+        <section id="admin-login" class="screen">
+            <button class="back-btn" data-back="main-menu">→</button>
+
+            <div class="admin-login-card">
+                <div class="admin-login-icon">🔐</div>
+                <h2 class="admin-login-title">دخول المشرف</h2>
+                <input type="password" class="input-field" id="admin-password" placeholder="كلمة المرور"
+                    autocomplete="off">
+                <button class="btn btn-primary w-full" id="admin-login-btn" style="margin-top:12px;">دخول</button>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════
+       ADMIN PANEL
+       ═══════════════════════════════════════ -->
+        <section id="admin-panel" class="screen">
+            <button class="back-btn" data-back="main-menu">→</button>
+
+            <div class="admin-header">
+                <h2 class="admin-title">⚙️ لوحة المشرف</h2>
+                <button class="btn btn-glass" id="admin-logout" style="font-size:var(--fs-sm);">خروج</button>
+            </div>
+
+            <div class="admin-tabs">
+                <div class="tabs" id="admin-tabs">
+                    <button class="tab active" data-admin-tab="quiz">الأسئلة</button>
+                    <button class="tab" data-admin-tab="puzzle">البازل</button>
+                    <button class="tab" data-admin-tab="map">الخريطة</button>
+                    <button class="tab" data-admin-tab="theme">المظهر</button>
+                    <button class="tab" data-admin-tab="points">النقاط</button>
+                    <button class="tab" data-admin-tab="competitions">المسابقات</button>
+                    <button class="tab" data-admin-tab="store">المتجر</button>
+                    <button class="tab" data-admin-tab="import">استيراد</button>
+                    <button class="tab" data-admin-tab="settings">الإعدادات</button>
+                    <button class="tab" data-admin-tab="users" style="color:#5bc0de;">👥 المستخدمين</button>
+                    <button class="tab" data-admin-tab="dev" style="color:#d9534f;">المطور 💻</button>
+                </div>
+            </div>
+
+            <div class="admin-content" id="admin-content">
+                <!-- Quiz Management -->
+                <div class="admin-section active" data-admin-section="quiz">
+                    <div class="admin-card">
+                        <div class="admin-card-title">
+                            <span>أسئلة عامة</span>
+                            <button class="btn btn-primary" id="add-general-q"
+                                style="font-size:var(--fs-xs); padding:6px 12px;">+ إضافة</button>
+                        </div>
+                        <div class="question-list" id="general-q-list"></div>
+                    </div>
+
+                    <div class="admin-card">
+                        <div class="admin-card-title">
+                            <span>أسئلة الحلقات</span>
+                            <select class="input-field" id="episode-select"
+                                style="width:auto; padding:6px 12px; font-size:var(--fs-xs); display:inline;">
+                                <!-- Options injected via JS -->
+                            </select>
+                        </div>
+                        <div id="episode-q-area">
+                            <button class="btn btn-primary" id="add-episode-q"
+                                style="font-size:var(--fs-xs); padding:6px 12px; margin-bottom:12px;">+ إضافة سؤال
+                                للحلقة</button>
+                            <div class="question-list" id="episode-q-list"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Puzzle Management -->
+                <div class="admin-section" data-admin-section="puzzle">
+                    <div class="admin-card">
+                        <div class="admin-card-title">إضافة / تعديل بازل</div>
+                        <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:16px;">
+                            <input type="text" class="input-field" id="puzzle-name-input"
+                                placeholder="اسم المعلم (مثلاً: قصر المصمك)">
+                            <input type="file" accept="image/*" id="puzzle-img-upload" style="display:none;">
+                            <input type="hidden" id="puzzle-img-data" value="">
+                            <div style="display:flex; gap:8px; align-items:center;">
+                                <button type="button" class="btn btn-glass" id="puzzle-img-btn"
+                                    style="font-size:var(--fs-sm); padding:8px 16px;"
+                                    onclick="document.getElementById('puzzle-img-upload').click()">📸 رفع صورة
+                                    البازل</button>
+                                <button type="button" class="btn btn-glass" id="puzzle-img-clear"
+                                    style="font-size:var(--fs-xs); padding:6px 10px; display:none;"
+                                    onclick="document.getElementById('puzzle-img-data').value='';document.getElementById('puzzle-img-preview').style.display='none';this.style.display='none';">✖
+                                    إزالة</button>
+                            </div>
+                            <img id="puzzle-img-preview"
+                                style="display:none; max-width:100%; max-height:150px; border-radius:8px; border:2px solid var(--border-color);">
+                            <input type="hidden" id="puzzle-edit-id" value="">
+                            <button class="btn btn-primary w-full" id="add-puzzle-btn">🖼️ حفظ البازل</button>
+                        </div>
+                    </div>
+                    <div class="admin-card">
+                        <div class="admin-card-title">البازلات الحالية</div>
+                        <div class="question-list" id="puzzle-img-list"></div>
+                    </div>
+                </div>
+
+                <!-- Map Management -->
+                <div class="admin-section" data-admin-section="map">
+                    <div class="admin-card">
+                        <div class="admin-card-title">
+                            <span>اختر المنطقة</span>
+                            <select class="input-field" id="region-select"
+                                style="width:auto; padding:6px 12px; font-size:var(--fs-xs); display:inline;">
+                            </select>
+                        </div>
+
+                        <!-- Region Info Edit -->
+                        <div
+                            style="margin-bottom:16px; padding:12px; border-radius:12px; background:rgba(255,255,255,0.05); border:1px solid var(--border-color);">
+                            <label
+                                style="font-size:var(--fs-sm); font-weight:700; color:var(--text-primary); display:block; margin-bottom:8px;">📝
+                                معلومات المنطقة</label>
+                            <textarea class="input-field" id="region-facts-edit" rows="3"
+                                placeholder="حقائق عن المنطقة..."></textarea>
+
+                            <label
+                                style="font-size:var(--fs-sm); font-weight:700; color:var(--text-primary); display:block; margin:12px 0 8px;">👗
+                                اللبس التقليدي</label>
+                            <input type="text" class="input-field" id="region-clothing-text"
+                                placeholder="وصف اللبس التقليدي للمنطقة..." style="margin-bottom:8px;">
+                            <input type="file" accept="image/*" id="region-clothing-upload" style="display:none;">
+                            <input type="hidden" id="region-clothing-img" value="">
+                            <div style="display:flex; gap:8px; align-items:center; margin-bottom:8px;">
+                                <button type="button" class="btn btn-glass" id="region-clothing-btn"
+                                    style="font-size:var(--fs-xs); padding:6px 12px;"
+                                    onclick="document.getElementById('region-clothing-upload').click()">📸 رفع صورة
+                                    اللبس</button>
+                                <button type="button" class="btn btn-glass" id="region-clothing-clear"
+                                    style="font-size:var(--fs-xs); padding:6px 10px; display:none;"
+                                    onclick="document.getElementById('region-clothing-img').value='';document.getElementById('region-clothing-preview').style.display='none';this.style.display='none';">✖
+                                    إزالة</button>
+                            </div>
+                            <img id="region-clothing-preview"
+                                style="display:none; max-width:100%; max-height:120px; border-radius:8px; border:2px solid var(--border-color); margin-bottom:8px;">
+
+                            <button class="btn btn-success w-full" id="save-region-facts"
+                                style="margin-top:8px; font-size:var(--fs-sm);">💾 حفظ المعلومات</button>
+                        </div>
+
+                        <!-- Add Question -->
+                        <div
+                            style="margin-bottom:16px; padding:12px; border-radius:12px; background:rgba(255,255,255,0.05); border:1px solid var(--border-color);">
+                            <label
+                                style="font-size:var(--fs-sm); font-weight:700; color:var(--text-primary); display:block; margin-bottom:8px;">➕
+                                إضافة سؤال للمنطقة</label>
+                            <input type="text" class="input-field" id="region-q-text" placeholder="نص السؤال"
+                                style="margin-bottom:6px;">
+                            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:6px;">
+                                <input type="text" class="input-field" id="region-q-opt0" placeholder="الخيار ١">
+                                <input type="text" class="input-field" id="region-q-opt1" placeholder="الخيار ٢">
+                                <input type="text" class="input-field" id="region-q-opt2" placeholder="الخيار ٣">
+                                <input type="text" class="input-field" id="region-q-opt3" placeholder="الخيار ٤">
+                            </div>
+                            <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+                                <label
+                                    style="font-size:var(--fs-xs); color:var(--text-secondary); white-space:nowrap;">الإجابة
+                                    الصحيحة:</label>
+                                <select class="input-field" id="region-q-correct"
+                                    style="width:auto; padding:6px 12px; font-size:var(--fs-xs);">
+                                    <option value="0">الخيار ١</option>
+                                    <option value="1">الخيار ٢</option>
+                                    <option value="2">الخيار ٣</option>
+                                    <option value="3">الخيار ٤</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary w-full" id="add-region-q" style="font-size:var(--fs-sm);">➕
+                                إضافة السؤال</button>
+                        </div>
+
+                        <!-- Existing Questions -->
+                        <div>
+                            <label
+                                style="font-size:var(--fs-sm); font-weight:700; color:var(--text-primary); display:block; margin-bottom:8px;">📋
+                                الأسئلة الحالية</label>
+                            <div class="question-list" id="region-q-list"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Theme -->
+                <div class="admin-section" data-admin-section="theme">
+                    <div class="admin-card">
+                        <div class="theme-toggle-area">
+                            <div>
+                                <div class="theme-toggle-label">المظهر الحالي</div>
+                                <p style="font-size:var(--fs-xs); color:var(--text-secondary); margin-top:4px;"
+                                    id="current-theme-label">رمضاني 🌙</p>
+                            </div>
+                            <button class="theme-switch" id="theme-switch" aria-label="تبديل المظهر"></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Points Config -->
+                <div class="admin-section" data-admin-section="points">
+                    <div class="admin-card">
+                        <div class="admin-card-title">إعدادات النقاط</div>
+                        <div class="points-config">
+                            <div class="point-setting">
+                                <label>نقاط الإجابة الصحيحة</label>
+                                <input type="number" id="pts-correct" value="10">
+                            </div>
+                            <div class="point-setting">
+                                <label>مضاعف السرعة</label>
+                                <input type="number" id="pts-speed" value="5">
+                            </div>
+                            <div class="point-setting">
+                                <label>نقاط البازل</label>
+                                <input type="number" id="pts-puzzle" value="50">
+                            </div>
+                            <div class="point-setting">
+                                <label>نقاط المنطقة</label>
+                                <input type="number" id="pts-region" value="30">
+                            </div>
+                        </div>
+                        <button class="btn btn-primary w-full" id="save-points" style="margin-top:16px;">💾 حفظ</button>
+                    </div>
+                </div>
+
+                <!-- Competitions -->
+                <div class="admin-section" data-admin-section="competitions">
+                    <div class="admin-card">
+                        <div class="admin-card-title">إنشاء مسابقة</div>
+                        <div class="comp-form">
+                            <input type="text" class="input-field" id="comp-name-input" placeholder="اسم المسابقة">
+                            <input type="text" class="input-field" id="comp-prize-input" placeholder="الجائزة 🏆">
+                            <textarea class="input-field" id="comp-desc-input" rows="2"
+                                placeholder="وصف المسابقة (اختياري)"></textarea>
+                            <div style="display:flex; gap:8px;">
+                                <div style="flex:1;">
+                                    <label
+                                        style="font-size:var(--fs-xs); color:var(--text-secondary); display:block; margin-bottom:4px;">نوع
+                                        المسابقة</label>
+                                    <select class="input-field" id="comp-type-input">
+                                        <option value="all">جميع الألعاب</option>
+                                        <option value="quiz">الأسئلة فقط</option>
+                                        <option value="puzzle">البازل فقط</option>
+                                        <option value="map">الخريطة فقط</option>
+                                    </select>
+                                </div>
+                                <div style="flex:1;">
+                                    <label
+                                        style="font-size:var(--fs-xs); color:var(--text-secondary); display:block; margin-bottom:4px;">تاريخ
+                                        الانتهاء</label>
+                                    <input type="date" class="input-field" id="comp-end-date" style="direction:ltr;">
+                                </div>
+                            </div>
+                            <button class="btn btn-primary w-full" id="create-comp">🏆 إنشاء مسابقة</button>
+                        </div>
+                        <div style="margin-top:16px;">
+                            <h4 style="color:var(--text-primary); font-weight:700; margin-bottom:12px;">المسابقات
+                                الحالية</h4>
+                            <div class="comp-list" id="comp-list"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Store Settings -->
+                <div class="admin-section" data-admin-section="store">
+                    <div class="admin-card">
+                        <div class="admin-card-title">إضافة منتج للمتجر</div>
+                        <div class="comp-form">
+                            <input type="text" class="input-field" id="store-item-name"
+                                placeholder="اسم المنتج (مثال: ملصق البطل)">
+                            <div style="display:flex; gap:8px;">
+                                <input type="number" class="input-field" id="store-item-price" placeholder="السعر (⭐)"
+                                    style="flex:1;">
+                                <select class="input-field" id="store-item-icon" style="flex:1;">
+                                    <option value="🎁">🎁 هدية</option>
+                                    <option value="🎟️">🎟️ تذكرة</option>
+                                    <option value="🏅">🏅 وسام</option>
+                                    <option value="👕">👕 ملبس</option>
+                                    <option value="⚡">⚡ طاقة</option>
+                                </select>
+                            </div>
+                            <div style="margin-bottom:8px;">
+                                <label style="font-size:var(--fs-xs); color:var(--text-secondary);">اختياري: صورة بديلة
+                                    للإيموجي أعلاه</label>
+                                <input type="file" id="store-item-upload" accept="image/*" class="input-field"
+                                    style="padding:4px;">
+                            </div>
+                            <textarea class="input-field" id="store-item-desc" rows="2"
+                                placeholder="وصف المنتج"></textarea>
+                            <button class="btn btn-primary w-full" id="add-store-item">🛒 إضافة المنتج</button>
+                        </div>
+                        <div style="margin-top:16px;">
+                            <h4 style="color:var(--text-primary); font-weight:700; margin-bottom:12px;">منتجات المتجر
+                                الحالية</h4>
+                            <div class="comp-list" id="store-admin-list"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Import/Export -->
+                <div class="admin-section" data-admin-section="import">
+                    <div class="admin-card">
+                        <div class="admin-card-title">استيراد / تصدير البيانات</div>
+                        <div class="json-import-area">
+                            <h4 style="margin-bottom:8px; color:var(--text-primary); font-weight:700;">استيراد JSON</h4>
+                            <p style="font-size:var(--fs-xs); color:var(--text-secondary); margin-bottom:12px;">الصق
+                                بيانات JSON لاستيراد الأسئلة بالجملة</p>
+                            <textarea id="json-import-text"
+                                placeholder='[{"question":"...","options":["أ","ب","ج","د"],"correct":0,"category":"general"}]'></textarea>
+                            <button class="btn btn-primary w-full" id="import-json-btn" style="margin-top:12px;">📥
+                                استيراد</button>
+                        </div>
+                        <div style="margin-top:16px; text-align:center;">
+                            <button class="btn btn-glass" id="export-json-btn">📤 تصدير جميع البيانات</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings -->
+                <div class="admin-section" data-admin-section="settings">
+                    <div class="admin-card">
+                        <div class="admin-card-title">تغيير كلمة المرور</div>
+                        <div class="password-change">
+                            <input type="password" class="input-field" id="new-password"
+                                placeholder="كلمة المرور الجديدة">
+                            <input type="password" class="input-field" id="confirm-password"
+                                placeholder="تأكيد كلمة المرور">
+                            <button class="btn btn-primary" id="change-password">حفظ</button>
+                        </div>
+                    </div>
+                    <div class="admin-card">
+                        <div class="admin-card-title">إعادة تعيين البيانات</div>
+                        <p style="font-size:var(--fs-sm); color:var(--text-secondary); margin-bottom:12px;">⚠️ سيتم حذف
+                            جميع البيانات وإعادتها للافتراضية</p>
+                        <button class="btn btn-danger" id="reset-data">🗑️ إعادة تعيين</button>
+                    </div>
+                </div>
+
+                <!-- Users Management -->
+                <div class="admin-section" data-admin-section="users">
+                    <div class="admin-card">
+                        <div class="admin-card-title">👥 إدارة المستخدمين</div>
+                        <p style="font-size:var(--fs-sm); color:var(--text-secondary); margin-bottom:16px;">
+                            عرض وإدارة جميع اللاعبين المسجلين في لوحة المتصدرين
+                        </p>
+                        <div style="display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap;">
+                            <button class="btn btn-glass" id="admin-refresh-users" style="font-size:var(--fs-sm);">🔄
+                                تحديث القائمة</button>
+                            <button class="btn btn-danger" id="admin-clear-all-users"
+                                style="font-size:var(--fs-sm);">🗑️ حذف الكل</button>
+                        </div>
+                        <div id="admin-users-count"
+                            style="font-size:var(--fs-sm); color:var(--accent-primary); font-weight:700; margin-bottom:12px;">
+                        </div>
+                        <div id="admin-users-list"
+                            style="display:flex; flex-direction:column; gap:8px; max-height:50vh; overflow-y:auto;">
+                            <!-- Filled dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dev / Developer Management -->
+                <div class="admin-section" data-admin-section="dev">
+                    <div class="admin-card" style="border: 2px solid #d9534f;">
+                        <div class="admin-card-title">
+                            <span style="color:#d9534f;">🔒 لوحة المطور الخاصة</span>
+                        </div>
+                        <p style="color:var(--text-secondary); font-size:var(--fs-sm); margin-bottom:16px;">
+                            تنبيه: هذه الإعدادات مخصصة لرفع تصميمات وشخصيات اللعبة المخصصة.
+                        </p>
+
+                        <div
+                            style="margin-bottom:16px; padding:12px; border-radius:12px; background:rgba(217, 83, 79, 0.05); border:1px solid rgba(217, 83, 79, 0.2);">
+                            <h4 style="color:var(--text-heading); font-size:var(--fs-sm); margin-bottom:12px;">وضعيات
+                                شخصية عزام (Azzam)</h4>
+                            <div style="display:grid; grid-template-columns:1fr; gap:12px;">
+                                <div><label style="font-size:var(--fs-xs);">ترحيب (Welcome)</label><input type="file"
+                                        class="dev-character-upload" data-char="azzam" data-pose="welcome"
+                                        accept="image/*" style="font-size:var(--fs-xs); width:100%;"></div>
+                                <div><label style="font-size:var(--fs-xs);">ثابت (Idle)</label><input type="file"
+                                        class="dev-character-upload" data-char="azzam" data-pose="idle" accept="image/*"
+                                        style="font-size:var(--fs-xs); width:100%;"></div>
+                                <div><label style="font-size:var(--fs-xs);">سعيد/متحمس (Happy)</label><input type="file"
+                                        class="dev-character-upload" data-char="azzam" data-pose="happy"
+                                        accept="image/*" style="font-size:var(--fs-xs); width:100%;"></div>
+                                <div><label style="font-size:var(--fs-xs);">يفكر (Thinking)</label><input type="file"
+                                        class="dev-character-upload" data-char="azzam" data-pose="thinking"
+                                        accept="image/*" style="font-size:var(--fs-xs); width:100%;"></div>
+                                <div><label style="font-size:var(--fs-xs);">يتحدث (Talking)</label><input type="file"
+                                        class="dev-character-upload" data-char="azzam" data-pose="talking"
+                                        accept="image/*" style="font-size:var(--fs-xs); width:100%;"></div>
+                                <div><label style="font-size:var(--fs-xs);">حزين/مخطئ (Sad)</label><input type="file"
+                                        class="dev-character-upload" data-char="azzam" data-pose="sad" accept="image/*"
+                                        style="font-size:var(--fs-xs); width:100%;"></div>
+                            </div>
+                        </div>
+
+                        <div
+                            style="margin-bottom:16px; padding:12px; border-radius:12px; background:rgba(217, 83, 79, 0.05); border:1px solid rgba(217, 83, 79, 0.2);">
+                            <h4 style="color:var(--text-heading); font-size:var(--fs-sm); margin-bottom:12px;">وضعيات
+                                شخصية الجادل (Jadel)</h4>
+                            <div style="display:grid; grid-template-columns:1fr; gap:12px;">
+                                <div><label style="font-size:var(--fs-xs);">ترحيب (Welcome)</label><input type="file"
+                                        class="dev-character-upload" data-char="jadel" data-pose="welcome"
+                                        accept="image/*" style="font-size:var(--fs-xs); width:100%;"></div>
+                                <div><label style="font-size:var(--fs-xs);">ثابت (Idle)</label><input type="file"
+                                        class="dev-character-upload" data-char="jadel" data-pose="idle" accept="image/*"
+                                        style="font-size:var(--fs-xs); width:100%;"></div>
+                                <div><label style="font-size:var(--fs-xs);">سعيد/متحمس (Happy)</label><input type="file"
+                                        class="dev-character-upload" data-char="jadel" data-pose="happy"
+                                        accept="image/*" style="font-size:var(--fs-xs); width:100%;"></div>
+                                <div><label style="font-size:var(--fs-xs);">يفكر (Thinking)</label><input type="file"
+                                        class="dev-character-upload" data-char="jadel" data-pose="thinking"
+                                        accept="image/*" style="font-size:var(--fs-xs); width:100%;"></div>
+                                <div><label style="font-size:var(--fs-xs);">يتحدث (Talking)</label><input type="file"
+                                        class="dev-character-upload" data-char="jadel" data-pose="talking"
+                                        accept="image/*" style="font-size:var(--fs-xs); width:100%;"></div>
+                                <div><label style="font-size:var(--fs-xs);">حزين/مخطئ (Sad)</label><input type="file"
+                                        class="dev-character-upload" data-char="jadel" data-pose="sad" accept="image/*"
+                                        style="font-size:var(--fs-xs); width:100%;"></div>
+                            </div>
+                        </div>
+
+
+                        <div
+                            style="margin-bottom:16px; padding:12px; border-radius:12px; background:rgba(217, 83, 79, 0.05); border:1px solid rgba(217, 83, 79, 0.2);">
+                            <h4 style="color:var(--text-heading); font-size:var(--fs-sm); margin-bottom:12px;">أيقونات
+                                اللعبة الأساسية والـ UI <span style="font-size:10px;color:gray;">يفضل أبعاد
+                                    100x100</span></h4>
+                            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                                <div><label style="font-size:var(--fs-xs);">شعار اللعبة (Logo)</label><input type="file"
+                                        class="dev-icon-upload" data-icon="logo" accept="image/*"
+                                        style="font-size:var(--fs-xs); width:100%;"></div>
+                                <div><label style="font-size:var(--fs-xs);">أيقونة الأسئلة</label><input type="file"
+                                        class="dev-icon-upload" data-icon="quiz" accept="image/*"
+                                        style="font-size:var(--fs-xs); width:100%;"></div>
+                                <div><label style="font-size:var(--fs-xs);">أيقونة البازل</label><input type="file"
+                                        class="dev-icon-upload" data-icon="puzzle" accept="image/*"
+                                        style="font-size:var(--fs-xs); width:100%;"></div>
+                                <div><label style="font-size:var(--fs-xs);">أيقونة الخريطة</label><input type="file"
+                                        class="dev-icon-upload" data-icon="map" accept="image/*"
+                                        style="font-size:var(--fs-xs); width:100%;"></div>
+                                <div><label style="font-size:var(--fs-xs);">أيقونة المتجر</label><input type="file"
+                                        class="dev-icon-upload" data-icon="ui_store" accept="image/*"
+                                        style="font-size:var(--fs-xs); width:100%;"></div>
+                                <div><label style="font-size:var(--fs-xs);">أيقونة الإعدادات</label><input type="file"
+                                        class="dev-icon-upload" data-icon="ui_settings" accept="image/*"
+                                        style="font-size:var(--fs-xs); width:100%;"></div>
+                                <div><label style="font-size:var(--fs-xs);">أيقونة المتصدرين</label><input type="file"
+                                        class="dev-icon-upload" data-icon="ui_leaderboard" accept="image/*"
+                                        style="font-size:var(--fs-xs); width:100%;"></div>
+                                <div><label style="font-size:var(--fs-xs);">أيقونة العملة (النجمة)</label><input
+                                        type="file" class="dev-icon-upload" data-icon="ui_currency" accept="image/*"
+                                        style="font-size:var(--fs-xs); width:100%;"></div>
+                                <div style="grid-column: span 2;"><label style="font-size:var(--fs-xs);">خلفية المتجر
+                                        (صورة)</label><input type="file" class="dev-icon-upload" data-icon="bg_store"
+                                        accept="image/*" style="font-size:var(--fs-xs); width:100%;"></div>
+                            </div>
+                        </div>
+
+                        <div
+                            style="margin-bottom:16px; padding:12px; border-radius:12px; background:rgba(217, 83, 79, 0.05); border:1px solid rgba(217, 83, 79, 0.2);">
+                            <h4 style="color:var(--text-heading); font-size:var(--fs-sm); margin-bottom:12px;">صور
+                                الأفاتار (بديلة للايموجي)</h4>
+                            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                                <div><label style="font-size:var(--fs-xs);">أفاتار 1</label><input type="file"
+                                        class="dev-avatar-upload" data-avatar="0" accept="image/*"
+                                        style="font-size:var(--fs-xs); width:100%;"></div>
+                                <div><label style="font-size:var(--fs-xs);">أفاتار 2</label><input type="file"
+                                        class="dev-avatar-upload" data-avatar="1" accept="image/*"
+                                        style="font-size:var(--fs-xs); width:100%;"></div>
+                                <div><label style="font-size:var(--fs-xs);">أفاتار 3</label><input type="file"
+                                        class="dev-avatar-upload" data-avatar="2" accept="image/*"
+                                        style="font-size:var(--fs-xs); width:100%;"></div>
+                                <div><label style="font-size:var(--fs-xs);">أفاتار 4</label><input type="file"
+                                        class="dev-avatar-upload" data-avatar="3" accept="image/*"
+                                        style="font-size:var(--fs-xs); width:100%;"></div>
+                                <div><label style="font-size:var(--fs-xs);">أفاتار 5</label><input type="file"
+                                        class="dev-avatar-upload" data-avatar="4" accept="image/*"
+                                        style="font-size:var(--fs-xs); width:100%;"></div>
+                                <div><label style="font-size:var(--fs-xs);">أفاتار 6</label><input type="file"
+                                        class="dev-avatar-upload" data-avatar="5" accept="image/*"
+                                        style="font-size:var(--fs-xs); width:100%;"></div>
+                                <div><label style="font-size:var(--fs-xs);">أفاتار 7</label><input type="file"
+                                        class="dev-avatar-upload" data-avatar="6" accept="image/*"
+                                        style="font-size:var(--fs-xs); width:100%;"></div>
+                                <div><label style="font-size:var(--fs-xs);">أفاتار 8</label><input type="file"
+                                        class="dev-avatar-upload" data-avatar="7" accept="image/*"
+                                        style="font-size:var(--fs-xs); width:100%;"></div>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary w-full" id="save-dev-settings" style="margin-top:12px;">💾 حفظ
+                            إعدادات المطور</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════
+       NAME INPUT MODAL
+       ═══════════════════════════════════════ -->
+        <div class="modal-overlay" id="name-modal">
+            <div class="modal">
+                <div class="name-modal-content">
+                    <img class="character-sm" src="assets/char/azzam.jpeg" alt="">
+                    <h3 class="modal-title">أهلاً! ما اسمك؟</h3>
+                    <div class="emoji-picker" id="emoji-picker">
+                        <button class="emoji-option" data-emoji="👦">👦</button>
+                        <button class="emoji-option" data-emoji="👧">👧</button>
+                        <button class="emoji-option" data-emoji="🧒">🧒</button>
+                        <button class="emoji-option selected" data-emoji="⭐">⭐</button>
+                        <button class="emoji-option" data-emoji="🦁">🦁</button>
+                        <button class="emoji-option" data-emoji="🦅">🦅</button>
+                        <button class="emoji-option" data-emoji="🐪">🐪</button>
+                        <button class="emoji-option" data-emoji="🌟">🌟</button>
+                    </div>
+                    <input type="text" class="input-field" id="player-name-input" placeholder="اكتب اسمك هنا"
+                        maxlength="20">
+                    <button class="btn btn-primary w-full" id="save-name-btn">يلا نبدأ! 🚀</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════
+       ADD QUESTION MODAL
+       ═══════════════════════════════════════ -->
+        <div class="modal-overlay" id="question-modal">
+            <div class="modal">
+                <h3 class="modal-title" id="q-modal-title">إضافة سؤال</h3>
+                <div class="add-form">
+                    <div>
+                        <label>السؤال</label>
+                        <textarea class="input-field" id="q-text" rows="2" placeholder="اكتب السؤال"></textarea>
+                    </div>
+                    <div>
+                        <label>صورة السؤال (اختياري)</label>
+                        <input type="file" accept="image/*" id="q-image-upload" style="display:none;">
+                        <input type="hidden" id="q-image" value="">
+                        <div style="display:flex; gap:8px; align-items:center;">
+                            <button type="button" class="btn btn-glass" id="q-image-btn"
+                                style="font-size:var(--fs-sm); padding:8px 16px;"
+                                onclick="document.getElementById('q-image-upload').click()">📸 رفع صورة</button>
+                            <button type="button" class="btn btn-glass" id="q-image-clear"
+                                style="font-size:var(--fs-sm); padding:8px 12px; display:none;"
+                                onclick="document.getElementById('q-image').value='';document.getElementById('q-image-preview').style.display='none';this.style.display='none';">✖
+                                إزالة</button>
+                        </div>
+                        <img id="q-image-preview"
+                            style="display:none; max-width:100%; max-height:150px; border-radius:8px; margin-top:8px; border:2px solid var(--border-color);">
+                    </div>
+                    <div>
+                        <label>الخيارات</label>
+                        <div class="option-inputs">
+                            <input type="text" class="input-field" id="q-opt-0" placeholder="الخيار ١">
+                            <input type="text" class="input-field" id="q-opt-1" placeholder="الخيار ٢">
+                            <input type="text" class="input-field" id="q-opt-2" placeholder="الخيار ٣">
+                            <input type="text" class="input-field" id="q-opt-3" placeholder="الخيار ٤">
+                        </div>
+                    </div>
+                    <div>
+                        <label>الإجابة الصحيحة</label>
+                        <div class="correct-option-select" id="correct-select">
+                            <button class="correct-opt selected" data-correct="0">١</button>
+                            <button class="correct-opt" data-correct="1">٢</button>
+                            <button class="correct-opt" data-correct="2">٣</button>
+                            <button class="correct-opt" data-correct="3">٤</button>
+                        </div>
+                    </div>
+                    <div>
+                        <label>تلميح (اختياري)</label>
+                        <input type="text" class="input-field" id="q-hint" placeholder="تلميح للاعب">
+                    </div>
+                    <div style="display:flex; gap:8px;">
+                        <button class="btn btn-primary" id="save-question" style="flex:1;">💾 حفظ</button>
+                        <button class="btn btn-glass" id="cancel-question">إلغاء</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast container -->
+        <div class="toast" id="toast"></div>
+
+    </div>
+
+    <script src="js/data.js?v=4"></script>
+    <script src="js/audio.js?v=4"></script>
+    <script src="js/effects.js?v=4"></script>
+    <script src="js/quiz.js?v=4"></script>
+    <script src="js/puzzle.js?v=4"></script>
+    <script src="js/map.js?v=4"></script>
+    <script src="js/leaderboard.js?v=4"></script>
+    <script src="js/admin.js?v=4"></script>
+    <script src="js/dialogue.js?v=4"></script>
+    <script type="module" src="js/firebase-db.js?v=4"></script>
+    <script src="js/app.js?v=3"></script>
+
+</body>
+
+</html>t i m e s t a m p   u p d a t e   f o r   c a c h e   b u s t i n g  
+ 

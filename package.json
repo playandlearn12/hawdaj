@@ -1,0 +1,15 @@
+{
+  "name": "hawdaj-ramadan-game",
+  "version": "1.0.0",
+  "description": "Interactive Map Game for Saudi Arabia",
+  "main": "index.html",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@svg-maps/saudi-arabia": "^2.0.0",
+    "svg-path-bounding-box": "^1.0.4"
+  },
+  "author": "",
+  "license": "ISC"
+}
